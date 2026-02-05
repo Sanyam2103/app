@@ -91,11 +91,11 @@ const Sidebar = () => {
       <div className="border-t border-gray-200 p-4">
         <div className="flex items-center gap-3 mb-3">
           <div className="w-8 h-8 bg-gray-900 rounded-full flex items-center justify-center">
-            <span className="text-white text-xs font-semibold">UA</span>
+            <span className="text-white text-xs font-semibold">SC</span>
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-sm font-medium text-gray-900 truncate">Utkarsh Arora</div>
-            <div className="text-xs text-gray-500 truncate">aroraiu77@gmail.com</div>
+            <div className="text-sm font-medium text-gray-900 truncate">Sanyam Choudhary</div>
+            <div className="text-xs text-gray-500 truncate">sanyam@monks.com</div>
           </div>
         </div>
         <button
