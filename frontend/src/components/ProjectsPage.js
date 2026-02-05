@@ -97,7 +97,7 @@ const ProjectsPage = () => {
         {/* Page Title */}
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-semibold text-gray-900 mb-2">AI Projects</h1>
+            <h1 className="text-3xl font-semibold text-gray-900 mb-2">Projects</h1>
             <p className="text-sm text-gray-500">Manage your private AI workflows and custom implementations.</p>
           </div>
           <button
