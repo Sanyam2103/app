@@ -94,8 +94,8 @@ const Sidebar = () => {
             <span className="text-white text-xs font-semibold">SC</span>
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-sm font-medium text-gray-900 truncate">Sanyam Choudhary</div>
-            <div className="text-xs text-gray-500 truncate">sanyam@monks.com</div>
+            <div className="text-sm font-medium text-gray-900 truncate">Sanyam Chouhan</div>
+            <div className="text-xs text-gray-500 truncate">sanyam@monks...</div>
           </div>
         </div>
         <button
