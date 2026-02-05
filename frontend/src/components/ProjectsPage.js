@@ -1,5 +1,6 @@
 import React from 'react';
-import { Search, Globe, Bell, User, Plus } from 'lucide-react';
+import { Search, Globe, Bell, User } from 'lucide-react';
+import ProjectDropdown from './ProjectDropdown';
 
 const ProjectsPage = () => {
   // Demo projects data with rich information
