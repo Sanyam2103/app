@@ -103,15 +103,46 @@ const ProjectsPage = () => {
         </div>
 
         {/* Search Projects */}
-        <div className="mb-8">
-          <div className="relative max-w-md">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
-            <input
-              type="text"
-              placeholder="Search projects..."
-              data-testid="projects-search-input"
-              className="w-full pl-10 pr-4 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white"
-            />
+        <div className="mb-8 flex gap-6">
+          {/* Left Sidebar - Project List */}
+          <div className="w-80 bg-white border border-gray-200 rounded-lg p-4">
+            <div className="space-y-2">
+              {/* All Projects List */}
+              <div className="space-y-1">
+                {projects.map((project) => (
+                  <div
+                    key={project.id}
+                    className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors cursor-pointer"
+                  >
+                    <div className="w-4 h-4 border-2 border-gray-300 rounded"></div>
+                    <span>{project.name}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-4 border-t border-gray-200">
+                <button
+                  data-testid="sidebar-create-new-project"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors w-full"
+                >
+                  <span className="text-lg">+</span>
+                  <span>Create New Project</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Side - Search */}
+          <div className="flex-1">
+            <div className="relative max-w-md">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
+              <input
+                type="text"
+                placeholder="Search projects..."
+                data-testid="projects-search-input"
+                className="w-full pl-10 pr-4 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white"
+              />
+            </div>
           </div>
         </div>
 
