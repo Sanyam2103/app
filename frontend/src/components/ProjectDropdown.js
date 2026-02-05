@@ -3,18 +3,32 @@ import { ChevronRight, ChevronDown, Folder, FolderOpen, Plus } from 'lucide-reac
 
 const ProjectDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [expandedProjects, setExpandedProjects] = useState({});
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const projects = [
     {
       id: 'projects',
       name: 'Projects',
-      phases: []
+      phases: [
+        'Requirement Gathering',
+        'UI/UX',
+        'API Integration',
+        'Development',
+        'Test',
+        'Deploy'
+      ]
     },
     {
       id: 'customer-support',
       name: 'Customer Support Automation',
-      phases: []
+      phases: [
+        'Requirement Gathering',
+        'UI/UX',
+        'API Integration',
+        'Development',
+        'Test',
+        'Deploy'
+      ]
     },
     {
       id: 'ecommerce',
@@ -31,20 +45,35 @@ const ProjectDropdown = () => {
     {
       id: 'predictive',
       name: 'Predictive Maintenance System',
-      phases: []
+      phases: [
+        'Requirement Gathering',
+        'UI/UX',
+        'API Integration',
+        'Development',
+        'Test',
+        'Deploy'
+      ]
     },
     {
       id: 'smart-doc',
       name: 'Smart Document Processing',
-      phases: []
+      phases: [
+        'Requirement Gathering',
+        'UI/UX',
+        'API Integration',
+        'Development',
+        'Test',
+        'Deploy'
+      ]
     }
   ];
 
-  const toggleProject = (projectId) => {
-    setExpandedProjects(prev => ({
-      ...prev,
-      [projectId]: !prev[projectId]
-    }));
+  const handleProjectClick = (projectId) => {
+    if (selectedProject === projectId) {
+      setSelectedProject(null);
+    } else {
+      setSelectedProject(projectId);
+    }
   };
 
   return (
@@ -60,76 +89,85 @@ const ProjectDropdown = () => {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
-          {/* Create New Project */}
-          <button
-            data-testid="create-new-project-dropdown"
-            className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-          >
-            <Plus size={16} />
-            <span>Create New Project</span>
-          </button>
+        <div className="absolute top-full left-0 mt-2 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50 flex">
+          {/* Left Column - Projects List */}
+          <div className="w-80 border-r border-gray-200">
+            {/* Create New Project */}
+            <button
+              data-testid="create-new-project-dropdown"
+              className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+            >
+              <Plus size={16} />
+              <span>Create New Project</span>
+            </button>
 
-          <div className="border-t border-gray-100 my-2"></div>
+            <div className="border-t border-gray-100 my-2"></div>
 
-          {/* Projects List */}
-          <div className="max-h-96 overflow-y-auto">
-            {projects.map((project) => (
-              <div key={project.id}>
+            {/* Projects List */}
+            <div className="max-h-96 overflow-y-auto">
+              {projects.map((project) => (
                 <button
-                  onClick={() => project.phases.length > 0 && toggleProject(project.id)}
+                  key={project.id}
+                  onClick={() => handleProjectClick(project.id)}
                   data-testid={`project-item-${project.id}`}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                  className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${
+                    selectedProject === project.id
+                      ? 'bg-gray-100 text-gray-900'
+                      : 'text-gray-700 hover:bg-gray-50'
+                  }`}
                 >
-                  {project.phases.length > 0 ? (
-                    expandedProjects[project.id] ? (
-                      <ChevronDown size={16} className="text-gray-400" />
-                    ) : (
-                      <ChevronRight size={16} className="text-gray-400" />
-                    )
+                  {selectedProject === project.id ? (
+                    <ChevronRight size={16} className="text-gray-400" />
                   ) : (
                     <div className="w-4"></div>
                   )}
-                  {expandedProjects[project.id] ? (
+                  {selectedProject === project.id ? (
                     <FolderOpen size={16} className="text-gray-400" />
                   ) : (
                     <Folder size={16} className="text-gray-400" />
                   )}
                   <span className="flex-1 text-left">{project.name}</span>
                 </button>
+              ))}
+            </div>
 
-                {/* Project Phases */}
-                {expandedProjects[project.id] && project.phases.length > 0 && (
-                  <div className="bg-gray-50 border-l-2 border-blue-400 ml-4">
-                    {project.phases.map((phase, index) => (
-                      <button
-                        key={index}
-                        data-testid={`phase-${phase.toLowerCase().replace(/\s+/g, '-')}`}
-                        className="w-full flex items-center gap-3 px-8 py-2 text-sm text-gray-600 hover:bg-gray-100 transition-colors"
-                      >
-                        {phase === 'Requirement Gathering' ? (
-                          <div className="w-3 h-3 rounded-sm bg-blue-400"></div>
-                        ) : (
-                          <Folder size={14} className="text-gray-400" />
-                        )}
-                        <span className="flex-1 text-left">{phase}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
+            <div className="border-t border-gray-100 mt-2 pt-2">
+              <button
+                data-testid="create-new-project-bottom"
+                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+                <Plus size={16} />
+                <span>Create New Project</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Right Column - Project Phases */}
+          {selectedProject && (
+            <div className="w-80 bg-gray-50">
+              <div className="px-4 py-3 border-b border-gray-200">
+                <h3 className="text-sm font-semibold text-gray-900">
+                  {projects.find(p => p.id === selectedProject)?.name}
+                </h3>
               </div>
-            ))}
-          </div>
-
-          <div className="border-t border-gray-100 mt-2 pt-2">
-            <button
-              data-testid="create-new-project-bottom"
-              className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-            >
-              <Plus size={16} />
-              <span>Create New Project</span>
-            </button>
-          </div>
+              <div className="py-2">
+                {projects.find(p => p.id === selectedProject)?.phases.map((phase, index) => (
+                  <button
+                    key={index}
+                    data-testid={`phase-${phase.toLowerCase().replace(/\s+/g, '-')}`}
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                  >
+                    {phase === 'Requirement Gathering' ? (
+                      <div className="w-3 h-3 rounded-sm bg-blue-400"></div>
+                    ) : (
+                      <Folder size={14} className="text-gray-400" />
+                    )}
+                    <span className="flex-1 text-left">{phase}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
