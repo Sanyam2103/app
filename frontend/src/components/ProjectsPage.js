@@ -97,17 +97,9 @@ const ProjectsPage = () => {
       <main className="p-8">
         {/* Page Title */}
         <div className="mb-8 flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-semibold text-gray-900 mb-2">Projects</h1>
-            <p className="text-sm text-gray-500">Manage your private AI workflows and custom implementations.</p>
+          <div className="flex items-center gap-4">
+            <ProjectDropdown />
           </div>
-          <button
-            data-testid="create-new-project-button"
-            className="flex items-center gap-2 bg-black text-white px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 transition-colors"
-          >
-            <Plus size={16} />
-            Create New Project
-          </button>
         </div>
 
         {/* Search Projects */}
