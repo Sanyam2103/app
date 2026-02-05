@@ -7,7 +7,7 @@ const Sidebar = () => {
 
   const menuItems = [
     { icon: LayoutGrid, label: 'Overview', path: '/' },
-    { icon: Zap, label: 'AI Projects', path: '/projects' },
+    { icon: Zap, label: 'Projects', path: '/projects' },
     { icon: Database, label: 'Data Connectors', path: '/data-connectors' },
     { icon: Box, label: 'Model Studio', path: '/model-studio' },
     { icon: MessageSquare, label: 'AI Chat', path: '/ai-chat' },
